@@ -1,59 +1,55 @@
-# :two_hearts: Health Care Chat-Bot 🤖
-PBL -> Machine Learning
+# Healthcare Chatbot
 
-Health Care Chat-Bot is a Healthcare Domain Chatbot to simulate the predictions of a General Physician.
+A desktop chatbot that asks about your symptoms one at a time, predicts the most likely condition and suggests a doctor to consult. Under the hood it is a decision tree classifier trained on symptom data, with the tree's own questions turned into a conversation.
 
-## :page_with_curl: Brief
-Through chatbots one can communicate with text or voice interface and get reply through artificial intelligence
+> This is a learning project, not a medical tool. Its predictions are not medical advice.
 
-Typically, a chat bot will communicate with a real person. 
-Chat bots are used in applications such as 
-
-1. E-commerce customer service,
-2. Call centres, 
-3. Internet gaming. 
-
-Chatbots are programs built to automatically engage with received messages. Chatbots can be programmed to respond the same way each time, to respond differently to messages containing certain keywords and even to use machine learning to adapt their responses to fit the situation. 
-A developing number of hospitals, nursing homes, and even private centres, presently utilize online Chatbots for human services on their sites. These bots connect with potential patients visiting the site, helping them discover specialists, booking their appointments, and getting them access to the correct treatment. 
-In any case, the utilization of artificial intelligence in an industry where individuals’ lives could be in question, still starts misgivings in individuals. It brings up issues about whether the task mentioned above ought to be assigned to human staff. This healthcare chatbot system will help hospitals to provide healthcare support online 24 x 7, it answers deep as well as general questions. It also helps to generate leads and automatically delivers the information of leads to sales. By asking the questions in series it helps patients by guiding what exactly he/she is looking for. 
-
-## :building_construction: Architecture
+## How it works
 
 ![Healthcare Chatbot architecture](docs/architecture.png)
 
-A Tkinter chatbot that walks a decision tree of symptoms, predicts a disease and suggests a doctor.
+1. **Train:** a scikit-learn `DecisionTreeClassifier` learns from 4,920 records covering 132 symptoms and 41 conditions.
+2. **Ask:** the chatbot walks the trained tree from the root. Each node is a symptom, asked as a yes or no question, and each answer picks the next branch.
+3. **Predict:** the leaf it reaches is the predicted condition. The bot lists the symptoms you confirmed next to the symptoms usually seen with that condition and reports a confidence level based on the overlap.
+4. **Recommend:** it looks up a matching doctor for that condition and shows a link to their profile.
 
-## :card_index: Features
-- Register Screen.
-- Sign-in Screen.
-- Generates database for user login system.
-- Offers you a GUI Based Chatbot for patients for diagnosing. [A pragmatic Approach for Diagnosis]
-- Reccomends an appropriate doctor to you for the following symptom.
+## Features
 
-## :scroll: Modules Used
-Our	program	uses	a	number	of	python	modules	to	work	properly:
+- Tkinter desktop interface with registration and login screens
+- Guided yes or no symptom questions instead of free text
+- Predicted condition with a confidence level
+- Doctor recommendation with a clickable link
+- A console version of the same chatbot
 
-1. tkinter 
-1. os
-1. webbrowser
-1. numpy
-1. pandas
-1. matplotlib
+## Project structure
 
-## :white_square_button: Installation 
-Install the following package by typing the following in CMD
+| File | Purpose |
+| --- | --- |
+| `QuestionDiagonosisTkinter.py` | Main application: login, registration and the chatbot GUI |
+| `healthcare_chatbotConsole.py` | Console version of the chatbot |
+| `newlogin.py` | Standalone login and registration screens |
+| `Training.csv`, `Testing.csv` | Symptom records used to train and test the classifier |
+| `doctors_dataset.csv` | Doctor names and profile links, one per condition |
 
-- `pip install numpy`
-- `pip install pandas`
-- `pip install matplotlib`
+## Running it
 
-To make sure it is installed correctly, open IDLE and execute :
+```bash
+pip install numpy pandas scikit-learn matplotlib
+python QuestionDiagonosisTkinter.py      # desktop app
+python healthcare_chatbotConsole.py      # console version
+```
 
-- `import numpy`
-- `import pandas`
-- `import matplotlib`
+Tkinter ships with the standard Python installer on Windows and macOS.
 
-If no errors appeared then the installation is done correctly.
-Then, Go to your directory and run the file `QuestionDiagonosisTkinter.py`
+## Limitations
 
+- The login is a demonstration only: accounts are saved as plain text files on the local machine.
+- A single decision tree asks a fixed sequence of questions and cannot weigh symptoms it never asks about.
 
+## Tech stack
+
+Python, scikit-learn, pandas, NumPy, Tkinter
+
+## Author
+
+**Devendra Chaudhari** · [Portfolio](https://devachaudhari.github.io/Devendra-Portfolio/) · [LinkedIn](https://www.linkedin.com/in/devendra-chaudhari-40a79321a/)
